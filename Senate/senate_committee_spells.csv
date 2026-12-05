@@ -3631,3 +3631,5 @@ congress,start_date,start_date_imputed,end_date,departure_reason,bioguide_id,mem
 119,2026-03-27,False,,,A000383,Alan Armstrong,OK,II,R,majority,"Committee on Health, Education, Labor, and Pensions",SSHR00,12,,Member,S.Res.664,2026-03-27
 119,2026-03-27,False,,,H001104,Jon Husted,OH,III,R,majority,Committee on Appropriations,SSAP00,15,,Member,S.Res.664,2026-03-27
 119,2026-03-27,False,,,M001244,Ashley Moody,FL,III,R,majority,Committee on Armed Services,SSAS00,14,,Member,S.Res.664,2026-03-27
+119,2026-12-05,True,,,H001082,Kevin Hern,OK,II,R,majority,Committee on Indian Affairs,SLIA00,,,Member,,
+119,2026-12-05,True,,,H001082,Kevin Hern,OK,II,R,majority,"Committee on Health, Education, Labor, and Pensions",SSHR00,,,Member,,
