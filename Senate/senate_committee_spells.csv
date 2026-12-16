@@ -26,11 +26,11 @@ congress,start_date,start_date_imputed,end_date,departure_reason,bioguide_id,mem
 112,2011-02-03,False,2013-01-02,,B000711,Barbara Boxer,CA,III,D,majority,"Committee on Commerce, Science, and Transportation",SSCM00,4,,Member,S.Res.42,2011-02-03
 112,2011-02-03,False,2013-01-02,,B000711,Barbara Boxer,CA,III,D,majority,Committee on Environment and Public Works,SSEV00,1,,Chairman,S.Res.42,2011-02-03
 112,2011-02-03,False,2013-01-02,,B000711,Barbara Boxer,CA,III,D,majority,Committee on Foreign Relations,SSFR00,2,,Member,S.Res.42,2011-02-03
-112,2011-02-03,False,2013-01-02,,B000944,Sherrod Brown,OH,I,D,majority,Select Committee on Ethics,SLET00,3,,Member,S.Res.42,2011-02-03
-112,2011-02-03,False,2013-01-02,,B000944,Sherrod Brown,OH,I,D,majority,"Committee on Agriculture, Nutrition, and Forestry",SSAF00,7,,Member,S.Res.42,2011-02-03
-112,2011-02-03,False,2013-01-02,,B000944,Sherrod Brown,OH,I,D,majority,Committee on Appropriations,SSAP00,16,,Member,S.Res.42,2011-02-03
-112,2011-02-03,False,2013-01-02,,B000944,Sherrod Brown,OH,I,D,majority,"Committee on Banking, Housing, and Urban Affairs",SSBK00,6,,Member,S.Res.42,2011-02-03
-112,2011-02-03,False,2013-01-02,,B000944,Sherrod Brown,OH,I,D,majority,Committee on Veterans' Affairs,SSVA00,5,,Member,S.Res.42,2011-02-03
+112,2011-02-03,False,2013-01-02,,B000944,Sherrod Brown,OH,III,D,majority,Select Committee on Ethics,SLET00,3,,Member,S.Res.42,2011-02-03
+112,2011-02-03,False,2013-01-02,,B000944,Sherrod Brown,OH,III,D,majority,"Committee on Agriculture, Nutrition, and Forestry",SSAF00,7,,Member,S.Res.42,2011-02-03
+112,2011-02-03,False,2013-01-02,,B000944,Sherrod Brown,OH,III,D,majority,Committee on Appropriations,SSAP00,16,,Member,S.Res.42,2011-02-03
+112,2011-02-03,False,2013-01-02,,B000944,Sherrod Brown,OH,III,D,majority,"Committee on Banking, Housing, and Urban Affairs",SSBK00,6,,Member,S.Res.42,2011-02-03
+112,2011-02-03,False,2013-01-02,,B000944,Sherrod Brown,OH,III,D,majority,Committee on Veterans' Affairs,SSVA00,5,,Member,S.Res.42,2011-02-03
 112,2011-02-03,False,2013-01-02,,B001135,Richard Burr,NC,III,R,minority,Select Committee on Intelligence,SLIN00,3,,Member,S.Res.43,2011-02-03
 112,2011-02-03,False,2013-01-02,,B001135,Richard Burr,NC,III,R,minority,"Committee on Health, Education, Labor, and Pensions",SSHR00,3,,Member,S.Res.43,2011-02-03
 112,2011-02-03,False,2013-01-02,,B001135,Richard Burr,NC,III,R,minority,Committee on Veterans' Affairs,SSVA00,1,,Ranking,S.Res.43,2011-02-03
@@ -465,11 +465,11 @@ congress,start_date,start_date_imputed,end_date,departure_reason,bioguide_id,mem
 113,2013-01-24,False,2015-01-05,,B000711,Barbara Boxer,CA,III,D,majority,"Committee on Commerce, Science, and Transportation",SSCM00,3,,Member,S.Res.17,2013-01-24
 113,2013-01-24,False,2015-01-05,,B000711,Barbara Boxer,CA,III,D,majority,Committee on Environment and Public Works,SSEV00,1,,Chairman,S.Res.17,2013-01-24
 113,2013-01-24,False,2015-01-05,,B000711,Barbara Boxer,CA,III,D,majority,Committee on Foreign Relations,SSFR00,2,,Member,S.Res.17,2013-01-24
-113,2013-01-24,False,2015-01-05,,B000944,Sherrod Brown,OH,I,D,majority,Select Committee on Ethics,SLET00,3,,Member,S.Res.17,2013-01-24
-113,2013-01-24,False,2015-01-05,,B000944,Sherrod Brown,OH,I,D,majority,"Committee on Agriculture, Nutrition, and Forestry",SSAF00,5,,Member,S.Res.17,2013-01-24
-113,2013-01-24,False,2015-01-05,,B000944,Sherrod Brown,OH,I,D,majority,"Committee on Banking, Housing, and Urban Affairs",SSBK00,5,,Member,S.Res.17,2013-01-24
-113,2013-01-24,False,2015-01-05,,B000944,Sherrod Brown,OH,I,D,majority,Committee on Finance,SSFI00,12,,Member,S.Res.17,2013-01-24
-113,2013-01-24,False,2015-01-05,,B000944,Sherrod Brown,OH,I,D,majority,Committee on Veterans' Affairs,SSVA00,4,,Member,S.Res.17,2013-01-24
+113,2013-01-24,False,2015-01-05,,B000944,Sherrod Brown,OH,III,D,majority,Select Committee on Ethics,SLET00,3,,Member,S.Res.17,2013-01-24
+113,2013-01-24,False,2015-01-05,,B000944,Sherrod Brown,OH,III,D,majority,"Committee on Agriculture, Nutrition, and Forestry",SSAF00,5,,Member,S.Res.17,2013-01-24
+113,2013-01-24,False,2015-01-05,,B000944,Sherrod Brown,OH,III,D,majority,"Committee on Banking, Housing, and Urban Affairs",SSBK00,5,,Member,S.Res.17,2013-01-24
+113,2013-01-24,False,2015-01-05,,B000944,Sherrod Brown,OH,III,D,majority,Committee on Finance,SSFI00,12,,Member,S.Res.17,2013-01-24
+113,2013-01-24,False,2015-01-05,,B000944,Sherrod Brown,OH,III,D,majority,Committee on Veterans' Affairs,SSVA00,4,,Member,S.Res.17,2013-01-24
 113,2013-01-24,False,2015-01-05,,B001135,Richard Burr,NC,III,R,minority,Select Committee on Intelligence,SLIN00,2,,Member,S.Res.18,2013-01-24
 113,2013-01-24,False,2015-01-05,,B001135,Richard Burr,NC,III,R,minority,Committee on Finance,SSFI00,8,,Member,S.Res.18,2013-01-24
 113,2013-01-24,False,2015-01-05,,B001135,Richard Burr,NC,III,R,minority,"Committee on Health, Education, Labor, and Pensions",SSHR00,3,,Member,S.Res.18,2013-01-24
@@ -1112,10 +1112,10 @@ congress,start_date,start_date_imputed,end_date,departure_reason,bioguide_id,mem
 114,2015-01-07,False,2017-01-02,,B000711,Barbara Boxer,CA,III,D,minority,Select Committee on Ethics,SLET00,1,,Vice Chairman,S.Res.22,2015-01-07
 114,2015-01-07,False,2017-01-02,,B000711,Barbara Boxer,CA,III,D,minority,Committee on Environment and Public Works,SSEV00,1,,Ranking,S.Res.22,2015-01-07
 114,2015-01-07,False,2017-01-02,,B000711,Barbara Boxer,CA,III,D,minority,Committee on Foreign Relations,SSFR00,2,,Member,S.Res.22,2015-01-07
-114,2015-01-07,False,2017-01-02,,B000944,Sherrod Brown,OH,I,D,minority,"Committee on Agriculture, Nutrition, and Forestry",SSAF00,3,,Member,S.Res.22,2015-01-07
-114,2015-01-07,False,2017-01-02,,B000944,Sherrod Brown,OH,I,D,minority,"Committee on Banking, Housing, and Urban Affairs",SSBK00,1,,Ranking,S.Res.22,2015-01-07
-114,2015-01-07,False,2017-01-02,,B000944,Sherrod Brown,OH,I,D,minority,Committee on Finance,SSFI00,9,,Member,S.Res.22,2015-01-07
-114,2015-01-07,False,2017-01-02,,B000944,Sherrod Brown,OH,I,D,minority,Committee on Veterans' Affairs,SSVA00,4,,Member,S.Res.22,2015-01-07
+114,2015-01-07,False,2017-01-02,,B000944,Sherrod Brown,OH,III,D,minority,"Committee on Agriculture, Nutrition, and Forestry",SSAF00,3,,Member,S.Res.22,2015-01-07
+114,2015-01-07,False,2017-01-02,,B000944,Sherrod Brown,OH,III,D,minority,"Committee on Banking, Housing, and Urban Affairs",SSBK00,1,,Ranking,S.Res.22,2015-01-07
+114,2015-01-07,False,2017-01-02,,B000944,Sherrod Brown,OH,III,D,minority,Committee on Finance,SSFI00,9,,Member,S.Res.22,2015-01-07
+114,2015-01-07,False,2017-01-02,,B000944,Sherrod Brown,OH,III,D,minority,Committee on Veterans' Affairs,SSVA00,4,,Member,S.Res.22,2015-01-07
 114,2015-01-07,False,2017-01-02,,B001230,Tammy Baldwin,WI,I,D,minority,Committee on Appropriations,SSAP00,13,,Member,S.Res.22,2015-01-07
 114,2015-01-07,False,2017-01-02,,B001230,Tammy Baldwin,WI,I,D,minority,Committee on the Budget,SSBU00,8,,Member,S.Res.22,2015-01-07
 114,2015-01-07,False,2017-01-02,,B001230,Tammy Baldwin,WI,I,D,minority,Committee on Homeland Security and Governmental Affairs,SSGA00,4,,Member,S.Res.22,2015-01-07
@@ -1549,10 +1549,10 @@ congress,start_date,start_date_imputed,end_date,departure_reason,bioguide_id,mem
 115,2017-01-03,False,2019-01-02,,Y000064,Todd Young,IN,III,R,majority,Committee on Foreign Relations,SSFR00,7,,Member,S.Res.4,2017-01-03
 115,2017-01-03,False,2019-01-02,,Y000064,Todd Young,IN,III,R,majority,"Committee on Health, Education, Labor, and Pensions",SSHR00,8,,Member,S.Res.4,2017-01-03
 115,2017-01-03,False,2019-01-02,,Y000064,Todd Young,IN,III,R,majority,Committee on Small Business and Entrepreneurship,SSSB00,7,,Member,S.Res.4,2017-01-03
-115,2017-01-05,False,2019-01-02,,B000944,Sherrod Brown,OH,I,D,minority,"Committee on Agriculture, Nutrition, and Forestry",SSAF00,3,,Member,S.Res.8,2017-01-05
-115,2017-01-05,False,2019-01-02,,B000944,Sherrod Brown,OH,I,D,minority,"Committee on Banking, Housing, and Urban Affairs",SSBK00,1,,Ranking,S.Res.8,2017-01-05
-115,2017-01-05,False,2019-01-02,,B000944,Sherrod Brown,OH,I,D,minority,Committee on Finance,SSFI00,8,,Member,S.Res.8,2017-01-05
-115,2017-01-05,False,2019-01-02,,B000944,Sherrod Brown,OH,I,D,minority,Committee on Veterans' Affairs,SSVA00,4,,Member,S.Res.8,2017-01-05
+115,2017-01-05,False,2019-01-02,,B000944,Sherrod Brown,OH,III,D,minority,"Committee on Agriculture, Nutrition, and Forestry",SSAF00,3,,Member,S.Res.8,2017-01-05
+115,2017-01-05,False,2019-01-02,,B000944,Sherrod Brown,OH,III,D,minority,"Committee on Banking, Housing, and Urban Affairs",SSBK00,1,,Ranking,S.Res.8,2017-01-05
+115,2017-01-05,False,2019-01-02,,B000944,Sherrod Brown,OH,III,D,minority,Committee on Finance,SSFI00,8,,Member,S.Res.8,2017-01-05
+115,2017-01-05,False,2019-01-02,,B000944,Sherrod Brown,OH,III,D,minority,Committee on Veterans' Affairs,SSVA00,4,,Member,S.Res.8,2017-01-05
 115,2017-01-05,False,2019-01-02,,B001230,Tammy Baldwin,WI,I,D,minority,Committee on Appropriations,SSAP00,12,,Member,S.Res.8,2017-01-05
 115,2017-01-05,False,2019-01-02,,B001230,Tammy Baldwin,WI,I,D,minority,"Committee on Commerce, Science, and Transportation",SSCM00,10,,Member,S.Res.8,2017-01-05
 115,2017-01-05,False,2019-01-02,,B001230,Tammy Baldwin,WI,I,D,minority,"Committee on Health, Education, Labor, and Pensions",SSHR00,7,,Member,S.Res.8,2017-01-05
@@ -1812,7 +1812,7 @@ congress,start_date,start_date_imputed,end_date,departure_reason,bioguide_id,mem
 115,2018-09-19,True,2019-01-02,,A000360,Lamar Alexander,TN,II,R,majority,Joint Select Committee on Solvency of Multiemployer Pension Plans,JSPP00,,,Member,,
 115,2018-09-19,True,2019-01-02,,B000575,Roy Blunt,MO,III,R,majority,Joint Select Committee on Budget and Appropriations Process Reform,JSBA00,,,Member,,
 115,2018-09-19,True,2019-01-02,,B000575,Roy Blunt,MO,III,R,majority,Joint Committee on Printing,JSPR00,,,Chairman,,
-115,2018-09-19,True,2019-01-02,,B000944,Sherrod Brown,OH,I,D,minority,Joint Select Committee on Solvency of Multiemployer Pension Plans,JSPP00,,,Cochairman,,
+115,2018-09-19,True,2019-01-02,,B000944,Sherrod Brown,OH,III,D,minority,Joint Select Committee on Solvency of Multiemployer Pension Plans,JSPP00,,,Cochairman,,
 115,2018-09-19,True,2019-01-02,,B001267,Michael F. Bennet,CO,III,D,minority,Joint Select Committee on Budget and Appropriations Process Reform,JSBA00,,,Member,,
 115,2018-09-19,True,2019-01-02,,C000880,Mike Crapo,ID,III,R,majority,Joint Select Committee on Solvency of Multiemployer Pension Plans,JSPP00,,,Member,,
 115,2018-09-19,True,2019-01-02,,E000295,Joni Ernst,IA,II,R,majority,Joint Select Committee on Budget and Appropriations Process Reform,JSBA00,,,Member,,
@@ -1833,10 +1833,10 @@ congress,start_date,start_date_imputed,end_date,departure_reason,bioguide_id,mem
 116,2019-01-09,False,2021-01-02,,B000575,Roy Blunt,MO,III,R,majority,Select Committee on Intelligence,SLIN00,5,,Member,S.Res.12,2019-01-09
 116,2019-01-09,False,2021-01-02,,B000575,Roy Blunt,MO,III,R,majority,Committee on Appropriations,SSAP00,7,,Member,S.Res.12,2019-01-09
 116,2019-01-09,False,2021-01-02,,B000575,Roy Blunt,MO,III,R,majority,"Committee on Commerce, Science, and Transportation",SSCM00,3,,Member,S.Res.12,2019-01-09
-116,2019-01-09,False,2021-01-02,,B000944,Sherrod Brown,OH,I,D,minority,"Committee on Agriculture, Nutrition, and Forestry",SSAF00,3,,Member,S.Res.13,2019-01-09
-116,2019-01-09,False,2021-01-02,,B000944,Sherrod Brown,OH,I,D,minority,"Committee on Banking, Housing, and Urban Affairs",SSBK00,1,,Ranking,S.Res.13,2019-01-09
-116,2019-01-09,False,2021-01-02,,B000944,Sherrod Brown,OH,I,D,minority,Committee on Finance,SSFI00,7,,Member,S.Res.13,2019-01-09
-116,2019-01-09,False,2021-01-02,,B000944,Sherrod Brown,OH,I,D,minority,Committee on Veterans' Affairs,SSVA00,4,,Member,S.Res.13,2019-01-09
+116,2019-01-09,False,2021-01-02,,B000944,Sherrod Brown,OH,III,D,minority,"Committee on Agriculture, Nutrition, and Forestry",SSAF00,3,,Member,S.Res.13,2019-01-09
+116,2019-01-09,False,2021-01-02,,B000944,Sherrod Brown,OH,III,D,minority,"Committee on Banking, Housing, and Urban Affairs",SSBK00,1,,Ranking,S.Res.13,2019-01-09
+116,2019-01-09,False,2021-01-02,,B000944,Sherrod Brown,OH,III,D,minority,Committee on Finance,SSFI00,7,,Member,S.Res.13,2019-01-09
+116,2019-01-09,False,2021-01-02,,B000944,Sherrod Brown,OH,III,D,minority,Committee on Veterans' Affairs,SSVA00,4,,Member,S.Res.13,2019-01-09
 116,2019-01-09,False,2021-01-02,,B001135,Richard Burr,NC,III,R,majority,Select Committee on Intelligence,SLIN00,1,,Member,S.Res.12,2019-01-09
 116,2019-01-09,False,2021-01-02,,B001135,Richard Burr,NC,III,R,majority,Special Committee on Aging,SPAG00,3,,Member,S.Res.12,2019-01-09
 116,2019-01-09,False,2021-01-02,,B001135,Richard Burr,NC,III,R,majority,Committee on Finance,SSFI00,7,,Member,S.Res.12,2019-01-09
@@ -2263,10 +2263,10 @@ congress,start_date,start_date_imputed,end_date,departure_reason,bioguide_id,mem
 117,2021-02-03,False,2023-01-02,,B000575,Roy Blunt,MO,III,R,minority,Committee on Appropriations,SSAP00,6,,Member,S.Res.32,2021-02-03
 117,2021-02-03,False,2023-01-02,,B000575,Roy Blunt,MO,III,R,minority,"Committee on Commerce, Science, and Transportation",SSCM00,3,,Member,S.Res.32,2021-02-03
 117,2021-02-03,False,2023-01-02,,B000575,Roy Blunt,MO,III,R,minority,Committee on Rules and Administration,SSRA00,1,,Ranking,S.Res.32,2021-02-03
-117,2021-02-03,False,2023-01-02,,B000944,Sherrod Brown,OH,I,D,majority,"Committee on Agriculture, Nutrition, and Forestry",SSAF00,3,,Member,S.Res.28,2021-02-03
-117,2021-02-03,False,2023-01-02,,B000944,Sherrod Brown,OH,I,D,majority,"Committee on Banking, Housing, and Urban Affairs",SSBK00,1,,Chairman,S.Res.28,2021-02-03
-117,2021-02-03,False,2023-01-02,,B000944,Sherrod Brown,OH,I,D,majority,Committee on Finance,SSFI00,7,,Member,S.Res.28,2021-02-03
-117,2021-02-03,False,2023-01-02,,B000944,Sherrod Brown,OH,I,D,majority,Committee on Veterans' Affairs,SSVA00,4,,Member,S.Res.28,2021-02-03
+117,2021-02-03,False,2023-01-02,,B000944,Sherrod Brown,OH,III,D,majority,"Committee on Agriculture, Nutrition, and Forestry",SSAF00,3,,Member,S.Res.28,2021-02-03
+117,2021-02-03,False,2023-01-02,,B000944,Sherrod Brown,OH,III,D,majority,"Committee on Banking, Housing, and Urban Affairs",SSBK00,1,,Chairman,S.Res.28,2021-02-03
+117,2021-02-03,False,2023-01-02,,B000944,Sherrod Brown,OH,III,D,majority,Committee on Finance,SSFI00,7,,Member,S.Res.28,2021-02-03
+117,2021-02-03,False,2023-01-02,,B000944,Sherrod Brown,OH,III,D,majority,Committee on Veterans' Affairs,SSVA00,4,,Member,S.Res.28,2021-02-03
 117,2021-02-03,False,2023-01-02,,B001135,Richard Burr,NC,III,R,minority,Select Committee on Intelligence,SLIN00,2,,Member,S.Res.32,2021-02-03
 117,2021-02-03,False,2023-01-02,,B001135,Richard Burr,NC,III,R,minority,Special Committee on Aging,SPAG00,3,,Member,S.Res.32,2021-02-03
 117,2021-02-03,False,2023-01-02,,B001135,Richard Burr,NC,III,R,minority,Committee on Finance,SSFI00,5,,Member,S.Res.32,2021-02-03
@@ -2712,10 +2712,10 @@ congress,start_date,start_date_imputed,end_date,departure_reason,bioguide_id,mem
 117,2022-05-11,True,2023-01-02,,C000127,Maria Cantwell,WA,I,D,majority,Joint Committee on Taxation,JSTX00,,,Member,,
 117,2022-05-19,True,2023-01-02,,S001184,Tim Scott,SC,III,R,minority,Commission on Security and Cooperation in Europe,JCSE00,,,Member,,
 118,2023-01-26,True,2025-01-02,,M001198,Roger Marshall,KS,II,R,minority,Committee on Small Business and Entrepreneurship,SSSB00,,,Member,,
-118,2023-02-02,False,2025-01-02,,B000944,Sherrod Brown,OH,I,D,majority,"Committee on Agriculture, Nutrition, and Forestry",SSAF00,2,,Member,S.Res.30,2023-02-02
-118,2023-02-02,False,2025-01-02,,B000944,Sherrod Brown,OH,I,D,majority,"Committee on Banking, Housing, and Urban Affairs",SSBK00,1,,Chairman,S.Res.30,2023-02-02
-118,2023-02-02,False,2025-01-02,,B000944,Sherrod Brown,OH,I,D,majority,Committee on Finance,SSFI00,7,,Member,S.Res.30,2023-02-02
-118,2023-02-02,False,2025-01-02,,B000944,Sherrod Brown,OH,I,D,majority,Committee on Veterans' Affairs,SSVA00,4,,Member,S.Res.30,2023-02-02
+118,2023-02-02,False,2025-01-02,,B000944,Sherrod Brown,OH,III,D,majority,"Committee on Agriculture, Nutrition, and Forestry",SSAF00,2,,Member,S.Res.30,2023-02-02
+118,2023-02-02,False,2025-01-02,,B000944,Sherrod Brown,OH,III,D,majority,"Committee on Banking, Housing, and Urban Affairs",SSBK00,1,,Chairman,S.Res.30,2023-02-02
+118,2023-02-02,False,2025-01-02,,B000944,Sherrod Brown,OH,III,D,majority,Committee on Finance,SSFI00,7,,Member,S.Res.30,2023-02-02
+118,2023-02-02,False,2025-01-02,,B000944,Sherrod Brown,OH,III,D,majority,Committee on Veterans' Affairs,SSVA00,4,,Member,S.Res.30,2023-02-02
 118,2023-02-02,False,2025-01-02,,B001230,Tammy Baldwin,WI,I,D,majority,Committee on Appropriations,SSAP00,10,,Member,S.Res.30,2023-02-02
 118,2023-02-02,False,2025-01-02,,B001230,Tammy Baldwin,WI,I,D,majority,"Committee on Commerce, Science, and Transportation",SSCM00,6,,Member,S.Res.30,2023-02-02
 118,2023-02-02,False,2025-01-02,,B001230,Tammy Baldwin,WI,I,D,majority,"Committee on Health, Education, Labor, and Pensions",SSHR00,4,,Member,S.Res.30,2023-02-02
@@ -3631,5 +3631,5 @@ congress,start_date,start_date_imputed,end_date,departure_reason,bioguide_id,mem
 119,2026-03-27,False,,,A000383,Alan Armstrong,OK,II,R,majority,"Committee on Health, Education, Labor, and Pensions",SSHR00,12,,Member,S.Res.664,2026-03-27
 119,2026-03-27,False,,,H001104,Jon Husted,OH,III,R,majority,Committee on Appropriations,SSAP00,15,,Member,S.Res.664,2026-03-27
 119,2026-03-27,False,,,M001244,Ashley Moody,FL,III,R,majority,Committee on Armed Services,SSAS00,14,,Member,S.Res.664,2026-03-27
-119,2026-12-05,True,,,H001082,Kevin Hern,OK,II,R,majority,Committee on Indian Affairs,SLIA00,,,Member,,
-119,2026-12-05,True,,,H001082,Kevin Hern,OK,II,R,majority,"Committee on Health, Education, Labor, and Pensions",SSHR00,,,Member,,
+119,2026-12-03,False,,,H001082,Kevin Hern,OK,II,R,majority,Committee on Indian Affairs,SLIA00,5,,Member,S.Res.982,2026-12-03
+119,2026-12-03,False,,,H001082,Kevin Hern,OK,II,R,majority,"Committee on Health, Education, Labor, and Pensions",SSHR00,12,,Member,S.Res.982,2026-12-03
