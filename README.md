@@ -2,7 +2,7 @@
 
 > **Development code — no warranty.** This repository is research software under active development. Outputs are provided as-is, without any guarantee of completeness, accuracy, or fitness for a particular purpose. Verify results against primary sources before relying on them.
 
-Builds **committee spell data** for the U.S. House and Senate — one row per member × committee × congress (two rows in the rare case that a House member resigns from a committee and is re-elected to it in the same congress) — covering the 114th–119th Congresses (House) and 112th–119th Congresses (Senate).
+Builds **committee spell data** for the U.S. House and Senate — one row per member × committee × congress (two rows in the rare case that a House member resigns from a committee and is re-elected to it in the same congress) — covering the 114th Congress onward (House) and the 112th Congress onward (Senate), through the current congress.
 
 ## Outputs
 
@@ -53,6 +53,14 @@ The end date is the earliest of:
 - the end of the congress.
 
 Dates taken from snapshots are approximate: the true date lies between two snapshots, which for Senate committees can be many months apart.
+
+### New congresses
+
+Nothing needs editing when a new congress begins. `congress_calendar.py` works out the current congress and each congress's dates from today's date; the majority party is read from the roster files; and the resolution downloaders search through the current congress. Three things still need a manual touch:
+
+- If a congress convenes on a day other than January 3, add it to `CONVENING_OVERRIDES` in `congress_calendar.py`.
+- A newly created Senate or joint committee is not fetched until a first snapshot of it is added to `Senate/SenateCommittees_snapshots/`; a new House committee needs its code added to `House/house_committee_codes.json`.
+- For the first days of a congress the majority party is taken from whatever the roster files say, which can lag a change of control.
 
 ### Known gaps
 

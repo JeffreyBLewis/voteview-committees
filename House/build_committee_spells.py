@@ -58,18 +58,22 @@ ELECTIONS_CSV   = Path("house_elections.csv")
 RESIGNATIONS_CSV = Path("house_resignations.csv")
 OUTPUT_CSV      = Path("house_committee_spells.csv")
 
-# Inclusive start, exclusive end (day after last session) for each congress.
-# End date is None for the current (ongoing) congress.
-CONGRESS_DATES = {
-    114: (date(2015, 1,  6), date(2017, 1,  3)),
-    115: (date(2017, 1,  3), date(2019, 1,  3)),
-    116: (date(2019, 1,  3), date(2021, 1,  3)),
-    117: (date(2021, 1,  3), date(2023, 1,  3)),
-    118: (date(2023, 1,  3), date(2025, 1,  3)),
-    119: (date(2025, 1,  3), None),
-}
+# congress_calendar.py lives in the repository root, one level up.
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import congress_calendar
 
-# Which party held the House majority in each congress.
+# First congress with roster snapshots.
+FIRST_CONGRESS = 114
+
+# Inclusive start, exclusive end (day the next congress convened) for each
+# congress through the current one, whose end is None.  Computed from today's
+# date: see congress_calendar.py.
+CONGRESS_DATES = congress_calendar.congress_dates(FIRST_CONGRESS)
+
+# Which party held the House majority in each congress.  Filled in from the
+# <majority> tag of the MemberData snapshots, so a new congress needs no entry
+# here; these are only a fallback for a congress whose snapshots lack the tag.
 MAJORITY_PARTY = {
     114: "R", 115: "R",
     116: "D", 117: "D",
@@ -115,10 +119,8 @@ def snapshot_date(path: Path) -> date:
 
 
 def date_to_congress(d: date):
-    for cong in range(119, 113, -1):
-        if d >= CONGRESS_DATES[cong][0]:
-            return cong
-    return None
+    cong = congress_calendar.date_to_congress(d)
+    return cong if cong in CONGRESS_DATES else None
 
 
 _COMM_PREFIX = re.compile(r"^Committee (?:on|of)(?: the| The)?\s+", re.IGNORECASE)
@@ -246,21 +248,30 @@ def parse_snapshots():
     obs: list[tuple] = []
     house_snaps: dict[int, list] = defaultdict(list)
     comm_counts: dict[tuple, int] = Counter()
+    majorities: dict[int, Counter] = defaultdict(Counter)
 
     files = sorted(SNAPSHOT_DIR.glob("MemberData_*.xml.gz"))
     print(f"  Parsing {len(files)} snapshots …", flush=True)
 
     for path in files:
         snap_date = snapshot_date(path)
-        congress = date_to_congress(snap_date)
-        if congress is None:
-            continue
         try:
             with gzip.open(path, "rb") as fh:
                 root = ET.parse(fh).getroot()
         except ET.ParseError as exc:
             print(f"    XML error {path.name}: {exc}")
             continue
+
+        # The file says which congress it describes; fall back on its date.
+        congress = date_to_congress(snap_date)
+        stated = (root.findtext("title-info/congress-num") or "").strip()
+        if stated.isdigit() and int(stated) in CONGRESS_DATES:
+            congress = int(stated)
+        if congress is None:
+            continue
+        maj = (root.findtext("title-info/majority") or "").strip().upper()
+        if maj:
+            majorities[congress][maj] += 1
 
         n_members = 0
         for member in root.findall(".//member"):
@@ -331,6 +342,9 @@ def parse_snapshots():
 
         if n_members >= MIN_HOUSE_ROSTER:
             house_snaps[congress].append(snap_date)
+
+    for congress, tally in majorities.items():
+        MAJORITY_PARTY[congress] = tally.most_common(1)[0][0]
 
     comm_snaps: dict[tuple, list] = defaultdict(list)
     for (congress, comcode, snap_date), n in sorted(comm_counts.items()):

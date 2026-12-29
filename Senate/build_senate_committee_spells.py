@@ -63,30 +63,27 @@ SENATE_COMM_DIR  = Path("SenateCommittees_snapshots")
 SENATOR_DATA_DIR = Path("SenatorData_snapshots")
 ELECTIONS_CSV    = Path("senate_elections.csv")
 LIFESPANS_CSV    = Path("senate_committee_lifespans.csv")
+
+# congress_calendar.py lives in the repository root, one level up.
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import congress_calendar
 OUTPUT_CSV       = Path("senate_committee_spells.csv")
 
-# Which party held the Senate majority in each congress.
+# First congress the pipeline knows about (SenatorData snapshots begin in 2004).
+FIRST_CONGRESS = 108
+
+# Congress start (inclusive) and end (exclusive) dates, through the current
+# congress, whose end is None.  Computed from today's date: see congress_calendar.py.
+CONGRESS_DATES = congress_calendar.congress_dates(FIRST_CONGRESS)
+
+# Which party held the Senate majority in each congress.  Filled in from the
+# <majority_party> tag of the committee roster snapshots, so a new congress needs
+# no entry here; these are only a fallback for a congress with no snapshot yet.
 MAJORITY_PARTY = {
     108: "R", 109: "R", 110: "D", 111: "D",
     112: "D", 113: "D", 114: "R", 115: "R",
     116: "R", 117: "D", 118: "D", 119: "R",
-}
-
-# Congress start (inclusive) and end (exclusive) dates.
-# End is None for the current ongoing congress.
-CONGRESS_DATES = {
-    108: (date(2003, 1,  7), date(2005, 1,  4)),
-    109: (date(2005, 1,  4), date(2007, 1,  4)),
-    110: (date(2007, 1,  4), date(2009, 1,  6)),
-    111: (date(2009, 1,  6), date(2011, 1,  5)),
-    112: (date(2011, 1,  5), date(2013, 1,  3)),
-    113: (date(2013, 1,  3), date(2015, 1,  6)),
-    114: (date(2015, 1,  6), date(2017, 1,  3)),
-    115: (date(2017, 1,  3), date(2019, 1,  3)),
-    116: (date(2019, 1,  3), date(2021, 1,  3)),
-    117: (date(2021, 1,  3), date(2023, 1,  3)),
-    118: (date(2023, 1,  3), date(2025, 1,  3)),
-    119: (date(2025, 1,  3), None),
 }
 
 OUTPUT_FIELDS = [
@@ -235,10 +232,8 @@ def snap_date_from_path(path: Path) -> date:
 
 
 def date_to_congress(d: date):
-    for cong in sorted(CONGRESS_DATES, reverse=True):
-        if d >= CONGRESS_DATES[cong][0]:
-            return cong
-    return None
+    cong = congress_calendar.date_to_congress(d)
+    return cong if cong in CONGRESS_DATES else None
 
 
 # ---------------------------------------------------------------------------
@@ -402,8 +397,13 @@ class Senators:
 
 
 def party_side(party: str, congress: int) -> str:
-    """'majority' or 'minority'; independents sit with the Democratic caucus."""
+    """
+    'majority' or 'minority'; independents sit with the Democratic caucus.
+    "" when the majority party of that congress is not yet known.
+    """
     maj = MAJORITY_PARTY.get(congress, "")
+    if not maj:
+        return ""
     caucus = "R" if party.upper() == "R" else "D"
     return "majority" if caucus == maj else "minority"
 
@@ -426,6 +426,7 @@ def parse_committee_snapshots(senators: Senators):
     comm_meta: dict[str, str] = {}
     snap_dates: dict[tuple, set] = defaultdict(set)
     names: dict[str, tuple] = {}
+    majorities: dict[int, Counter] = defaultdict(Counter)
 
     files = sorted(SENATE_COMM_DIR.glob("*.xml"))
     print(f"  Parsing {len(files)} committee snapshots …", flush=True)
@@ -448,6 +449,9 @@ def parse_committee_snapshots(senators: Senators):
         members_el = committees_el.find("members")
         if not comm_code or members_el is None:
             continue
+        maj = (committees_el.findtext("majority_party") or "").strip().upper()
+        if maj:
+            majorities[congress][maj] += 1
         comm_meta[comm_code] = comm_name
         comm_meta.setdefault((congress, comm_code), comm_name)
         snap_dates[(congress, comm_code)].add(snap_d)
@@ -471,6 +475,11 @@ def parse_committee_snapshots(senators: Senators):
                 member_id = f"?{ascii_fold(last.lower())}|{state}"
                 names[member_id] = (f"{first} {last}".strip(), state)
             obs.append((snap_d, congress, member_id, comm_code, party, pos))
+
+    # The majority party is whatever most of a congress's rosters say (control
+    # can change hands briefly, as in January 2021).
+    for congress, tally in majorities.items():
+        MAJORITY_PARTY[congress] = tally.most_common(1)[0][0]
 
     return obs, comm_meta, {k: sorted(v) for k, v in snap_dates.items()}, names
 
@@ -501,7 +510,7 @@ def load_lifespans() -> dict[str, tuple]:
 
 def carry_forward(obs, snap_dates, rosters, lifespans):
     """
-    For each congress and each committee not filled by S.Res in it, add the
+    For each congress and each committee not filled by S.Res, add the
     roster in force on the congress's first day (the last snapshot before it)
     as an observation on that day — if the committee existed continuously from
     that snapshot to the start of the congress.
@@ -519,8 +528,13 @@ def carry_forward(obs, snap_dates, rosters, lifespans):
     for congress in sorted({c for c, _ in snap_dates}):
         cong_start = CONGRESS_DATES[congress][0]
         for code, dates in sorted(dates_by_code.items()):
-            if any(r["n"] >= FULL_ROSTER_MIN for r in rosters.get((congress, code), [])):
-                continue                      # filled by resolution
+            # Committees filled by resolution (in this congress or the last) get
+            # their members from the new congress's resolutions, not from the
+            # old roster.
+            if any(r["n"] >= FULL_ROSTER_MIN
+                   for c in (congress, congress - 1)
+                   for r in rosters.get((c, code), [])):
+                continue
             if cong_start in snap_dates.get((congress, code), []):
                 continue                      # already have that day's roster
             earlier = [d for d in dates if d < cong_start]
@@ -709,7 +723,9 @@ def build_spells(senators, obs, comm_meta, snap_dates, names, recs, rosters):
 
         # ── Party ─────────────────────────────────────────────────────────
         party = (entries[-1][1] if entries else "") or s_info.get("party", "")
-        side = party_side(party, congress) if party else (rec["side"] if rec else "")
+        side = party_side(party, congress) if party else ""
+        if not side and rec:
+            side = rec["side"]     # majority not yet known: go by the resolution
 
         # ── End date ──────────────────────────────────────────────────────
         ends = []   # (date, kind)

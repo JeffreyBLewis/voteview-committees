@@ -2,10 +2,10 @@
 """
 Download Senate Resolution XML files for committee appointments from the Congress.gov API.
 
-Searches the 101st–119th Congresses for S.RES that assign majority or minority party
+Searches the 101st Congress through the current one for S.RES that assign majority or minority party
 membership to Senate committees. The title language changed across eras:
 
-  112th–119th: "A resolution to constitute the [majority/minority] party's membership
+  112th onward: "A resolution to constitute the [majority/minority] party's membership
                 on certain committees for the One Hundred [Nth] Congress..."
   104th–110th: "A resolution making [majority/minority] party appointments to
                 [certain] Senate committees for the [Nth] Congress"
@@ -28,6 +28,10 @@ import csv
 import time
 import requests
 from pathlib import Path
+
+# congress_calendar.py lives in the repository root, one level up.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import congress_calendar
 
 API_KEY = os.environ.get("CONGRESS_GOV_API_KEY", "")
 BASE_URL = "https://api.congress.gov/v3"
@@ -147,7 +151,7 @@ def main():
     OUTPUT_DIR.mkdir(exist_ok=True)
     manifest_rows = []
 
-    for congress in range(101, 120):
+    for congress in range(101, congress_calendar.current_congress() + 1):
         print(f"\n{'=' * 56}")
         print(f"  {congress}th Congress  ({congress_years(congress)})")
         print(f"{'=' * 56}")
