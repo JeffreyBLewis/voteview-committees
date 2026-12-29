@@ -71,13 +71,15 @@ FIRST_CONGRESS = 114
 # date: see congress_calendar.py.
 CONGRESS_DATES = congress_calendar.congress_dates(FIRST_CONGRESS)
 
-# Which party held the House majority in each congress.  Filled in from the
-# <majority> tag of the MemberData snapshots, so a new congress needs no entry
-# here; these are only a fallback for a congress whose snapshots lack the tag.
+# Which party held the House majority in each congress.  A congress missing
+# from this table is filled in from the <majority> tag of the MemberData
+# snapshots, so a new congress needs no entry.  An entry here takes precedence,
+# which matters when control changes hands and the files are slow to say so.
 MAJORITY_PARTY = {
     114: "R", 115: "R",
     116: "D", 117: "D",
     118: "R", 119: "R",
+    120: "D",
 }
 
 # State postal abbreviation → lowercase full name (for "of State" key building).
@@ -344,7 +346,7 @@ def parse_snapshots():
             house_snaps[congress].append(snap_date)
 
     for congress, tally in majorities.items():
-        MAJORITY_PARTY[congress] = tally.most_common(1)[0][0]
+        MAJORITY_PARTY.setdefault(congress, tally.most_common(1)[0][0])
 
     comm_snaps: dict[tuple, list] = defaultdict(list)
     for (congress, comcode, snap_date), n in sorted(comm_counts.items()):

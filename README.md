@@ -60,7 +60,7 @@ Nothing needs editing when a new congress begins. `congress_calendar.py` works o
 
 - If a congress convenes on a day other than January 3, add it to `CONVENING_OVERRIDES` in `congress_calendar.py`.
 - A newly created Senate or joint committee is not fetched until a first snapshot of it is added to `Senate/SenateCommittees_snapshots/`; a new House committee needs its code added to `House/house_committee_codes.json`.
-- For the first days of a congress the majority party is taken from whatever the roster files say, which can lag a change of control.
+- The majority party of a new congress is read from the roster files, which can lag a change of control. To pin it, add the congress to `MAJORITY_PARTY` in the two spell builders; an entry there takes precedence. (The 120th is already entered.)
 
 ### Known gaps
 

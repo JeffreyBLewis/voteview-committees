@@ -77,13 +77,16 @@ FIRST_CONGRESS = 108
 # congress, whose end is None.  Computed from today's date: see congress_calendar.py.
 CONGRESS_DATES = congress_calendar.congress_dates(FIRST_CONGRESS)
 
-# Which party held the Senate majority in each congress.  Filled in from the
-# <majority_party> tag of the committee roster snapshots, so a new congress needs
-# no entry here; these are only a fallback for a congress with no snapshot yet.
+# Which party held the Senate majority in each congress.  A congress missing
+# from this table is filled in from the <majority_party> tag of the committee
+# roster snapshots, so a new congress needs no entry.  An entry here takes
+# precedence, which matters when control changes hands and the rosters are slow
+# to say so.
 MAJORITY_PARTY = {
     108: "R", 109: "R", 110: "D", 111: "D",
     112: "D", 113: "D", 114: "R", 115: "R",
     116: "R", 117: "D", 118: "D", 119: "R",
+    120: "D",
 }
 
 OUTPUT_FIELDS = [
@@ -479,7 +482,7 @@ def parse_committee_snapshots(senators: Senators):
     # The majority party is whatever most of a congress's rosters say (control
     # can change hands briefly, as in January 2021).
     for congress, tally in majorities.items():
-        MAJORITY_PARTY[congress] = tally.most_common(1)[0][0]
+        MAJORITY_PARTY.setdefault(congress, tally.most_common(1)[0][0])
 
     return obs, comm_meta, {k: sorted(v) for k, v in snap_dates.items()}, names
 
