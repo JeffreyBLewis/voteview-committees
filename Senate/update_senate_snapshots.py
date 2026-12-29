@@ -24,6 +24,7 @@ import re
 import sys
 import time
 import requests
+import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 
@@ -54,15 +55,36 @@ def normalize(raw: bytes) -> bytes:
     return _LAST_UPDATED.sub(b"", raw)
 
 
-def fetch(url: str) -> bytes:
-    """GET url; return raw bytes. Raises on HTTP or network error."""
+def validate(raw: bytes, root_tag: str, required: str) -> None:
+    """
+    Raise ValueError unless raw is the XML feed we asked for: well-formed, with
+    the expected root element and at least one `required` element inside it.
+
+    senate.gov answers a request for a feed that no longer exists (e.g. a
+    committee that has expired) with an ordinary HTML page and status 200, so
+    checking the status code is not enough.
+    """
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError as exc:
+        raise ValueError(f"not well-formed XML ({exc})") from None
+    if root.tag != root_tag:
+        raise ValueError(f"unexpected root element <{root.tag}>, wanted <{root_tag}>")
+    found = root.find(f".//{required}")
+    if found is None or not (found.text or "").strip():
+        raise ValueError(f"no <{required}> in response")
+
+
+def fetch(url: str, root_tag: str, required: str) -> bytes:
+    """
+    GET url; return raw bytes.  Raises on an HTTP or network error, or if the
+    response is not the expected XML feed (see validate).
+    """
     r = requests.get(url, timeout=30, headers={"User-Agent": "VoteView-updater/1.0"})
     r.raise_for_status()
     if not r.content:
         raise ValueError("Empty response")
-    # Sanity-check: should be XML
-    if not r.content.lstrip().startswith(b"<"):
-        raise ValueError(f"Response does not look like XML (starts with {r.content[:40]!r})")
+    validate(r.content, root_tag, required)
     return r.content
 
 
@@ -112,7 +134,7 @@ def main():
     for code in codes:
         url = COMM_URL.format(code=code)
         try:
-            raw = fetch(url)
+            raw = fetch(url, "committee_membership", "committee_code")
         except Exception as exc:
             print(f"  {code:<6}  ERROR  {exc}")
             errors += 1
@@ -130,7 +152,7 @@ def main():
 
     print()
     try:
-        raw = fetch(SENATOR_URL)
+        raw = fetch(SENATOR_URL, "contact_information", "bioguide_id")
         status = save_if_changed(raw, SENATOR_DIR, "SenatorData")
         marker = "✓ saved" if status == "saved" else "  —"
         print(f"  {'SenatorData':<14}  {marker}")
