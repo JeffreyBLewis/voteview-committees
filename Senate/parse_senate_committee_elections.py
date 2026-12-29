@@ -149,6 +149,14 @@ def parse_senate_member_text(text):
     return result
 
 
+# Resolutions whose official title names the wrong party side.  The text of
+# S.Res.31 (118th) is headed "majority party's membership" but it constitutes
+# the Republican (minority) rosters; S.Res.30 is the real majority resolution.
+PARTY_DESIGNATION_OVERRIDES = {
+    (118, "S.Res.31"): "minority",
+}
+
+
 def extract_party_designation(title):
     """Return 'majority', 'minority', or '' from the resolution title."""
     t = title.lower()
@@ -208,6 +216,17 @@ def parse_xml_file(path):
     m = re.match(r"(\d+)_sres(\d+)", path.stem)
     congress   = int(m.group(1)) if m else ""
     resolution = f"S.Res.{m.group(2)}" if m else ""
+
+    # A resolution that was only introduced (e.g. placed on the calendar "over,
+    # under the rule" and superseded by a later one) appointed nobody.
+    stage = root.get("resolution-stage", "")
+    if stage.lower().startswith("introduced"):
+        print(f"  Skipping {path.name}: never agreed to ({stage})")
+        return []
+
+    party_designation = PARTY_DESIGNATION_OVERRIDES.get(
+        (congress, resolution), party_designation
+    )
 
     rows = []
     for section in root.findall(".//section"):

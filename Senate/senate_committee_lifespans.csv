@@ -1,0 +1,30 @@
+committee_code,name,type,is_current,start_date,end_date,establishing_authority
+JCSE00,Commission on Security and Cooperation in Europe,Commission or Caucus,True,1976-06-03,,94 PL 304
+JSBA00,Joint Select Committee on Budget and Appropriations Process Reform,Joint,False,2018-03-01,2019-01-03,115 PL 123
+JSDF00,Joint Select Committee on Deficit Reduction,Select,False,2011-08-10,2012-01-31,112 PL 25
+JSEC00,Joint Economic Committee,Joint,True,1946-02-20,,79 PL 304
+JSLC00,Joint Committee on the Library,Joint,True,1802-01-26,,2 Stat. 129
+JSPP00,Joint Select Committee on Solvency of Multiemployer Pension Plans,Joint,False,2018-02-23,2019-01-03,115 PL 123
+JSPR00,Joint Committee on Printing,Joint,True,1846-08-03,,9 Stat 113
+JSTX00,Joint Committee on Taxation,Joint,True,1926-02-26,,94 PL 455
+SCNC00,United States Senate Caucus on International Narcotics Control,Other,True,1985-09-16,,99 H.R. 2068
+SLET00,Select Committee on Ethics,Select,True,1964-07-24,,95 S Res 4
+SLIA00,Committee on Indian Affairs,Other,True,1977-01-04,,103SRES71
+SLIN00,Select Committee on Intelligence,Select,True,1976-05-19,,94 S Res 400
+SPAG00,Special Committee on Aging,Special,True,1961-02-13,,95 H Res 84
+SSAF00,"Committee on Agriculture, Nutrition, and Forestry",Standing,True,1825-12-09,,95 S Res 4
+SSAP00,Committee on Appropriations,Standing,True,1867-03-06,,40 Senate Journal 8
+SSAS00,Committee on Armed Services,Standing,True,1946-08-02,,60 S 2177
+SSBK00,"Committee on Banking, Housing, and Urban Affairs",Standing,True,1913-03-15,,91 HR 17654
+SSBU00,Committee on the Budget,Standing,True,1974-07-12,,93 HR 7130
+SSCM00,"Committee on Commerce, Science, and Transportation",Standing,True,1946-08-02,,95 S Res 4
+SSEG00,Committee on Energy and Natural Resources,Standing,True,1816-12-10,,95 S Res 4
+SSEV00,Committee on Environment and Public Works,Standing,True,1946-08-02,,95 S Res 4
+SSFI00,Committee on Finance,Standing,True,1816-12-10,,14 Senate Journal 38
+SSFR00,Committee on Foreign Relations,Standing,True,1816-12-10,,14 Senate Journal 38
+SSGA00,Committee on Homeland Security and Governmental Affairs,Standing,True,1921-04-18,,108 S Res 445
+SSHR00,"Committee on Health, Education, Labor, and Pensions",Standing,True,1869-01-28,,106 S Res. 20
+SSJU00,Committee on the Judiciary,Standing,True,1816-12-10,,14 Senate Journal 38
+SSRA00,Committee on Rules and Administration,Standing,True,1946-08-02,,60 S 2177
+SSSB00,Committee on Small Business and Entrepreneurship,Standing,True,1950-02-20,,107 S Res 123
+SSVA00,Committee on Veterans' Affairs,Standing,True,1970-10-26,,91 HR 17654

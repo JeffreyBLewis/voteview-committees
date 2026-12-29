@@ -9,6 +9,8 @@
 #                        resolutions and resignations automatically.
 #   download-elections   Force-download H.Res and S.Res election XMLs from
 #                        congress.gov regardless of roster change detection.
+#                        Also refreshes Senate/senate_committee_lifespans.csv
+#                        (when each committee existed, per congress.gov).
 #   download-resignations Force-download CR resignation HTMLs from GovInfo
 #                        regardless of roster change detection.
 #   spells               Rebuild stale CSVs from current inputs; do not fetch.
@@ -39,6 +41,7 @@ HOUSE_RESIGN  = $(HOUSE)/house_resignations.csv
 HOUSE_SPELLS  = $(HOUSE)/house_committee_spells.csv
 SENATE_ELEC   = $(SENATE)/senate_elections.csv
 SENATE_SPELLS = $(SENATE)/senate_committee_spells.csv
+SENATE_LIFESPANS = $(SENATE)/senate_committee_lifespans.csv
 
 # ── Inputs for timestamp-based dependency tracking ────────────────────────────
 HOUSE_SNAPS       = $(wildcard $(HOUSE)/MemberData_snapshots/*.xml.gz)
@@ -83,6 +86,8 @@ download:
 		echo "" ; \
 		echo "=== Senate: roster changed — downloading election resolutions ===" ; \
 		(cd $(SENATE) && $(PYTHON) download_senate_committee_elections.py) ; \
+		echo "=== Senate: refreshing committee lifespans ===" ; \
+		(cd $(SENATE) && $(PYTHON) download_senate_committee_lifespans.py) ; \
 		rm -f $(SENATE_CHANGED) ; \
 	fi
 
@@ -94,6 +99,9 @@ download-elections:
 	@echo ""
 	@echo "=== Senate: downloading committee election resolutions ==="
 	cd $(SENATE) && $(PYTHON) download_senate_committee_elections.py
+	@echo ""
+	@echo "=== Senate: refreshing committee lifespans ==="
+	cd $(SENATE) && $(PYTHON) download_senate_committee_lifespans.py
 
 download-resignations:
 	@echo "=== House: downloading CR resignation references ==="
@@ -130,9 +138,10 @@ $(SENATE_ELEC): $(SENATE_ELEC_SRC)
 	@echo "=== Senate: parsing senate_elections.csv ==="
 	cd $(SENATE) && $(PYTHON) parse_senate_committee_elections.py
 
-# Senate spells: rebuild if any roster/senator snapshot or elections CSV changed.
+# Senate spells: rebuild if any roster/senator snapshot, the elections CSV or
+# the committee lifespans changed.
 senate-spells: $(SENATE_SPELLS)
 
-$(SENATE_SPELLS): $(SENATE_COMM_SNAPS) $(SENATE_SEN_SNAPS) $(SENATE_ELEC)
+$(SENATE_SPELLS): $(SENATE_COMM_SNAPS) $(SENATE_SEN_SNAPS) $(SENATE_ELEC) $(SENATE_LIFESPANS)
 	@echo "=== Senate: building senate_committee_spells.csv ==="
 	cd $(SENATE) && $(PYTHON) build_senate_committee_spells.py
