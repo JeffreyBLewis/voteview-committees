@@ -73,8 +73,8 @@ Nothing needs editing when a new congress begins. `congress_calendar.py` works o
 
 | Chamber | Last update attempted | Last roster change |
 |---|---|---|
-| House | <!-- house-last-attempted -->2026-12-30<!-- /house-last-attempted --> | <!-- house-roster-date -->2026-12-29<!-- /house-roster-date --> |
-| Senate | <!-- senate-last-attempted -->2026-12-30<!-- /senate-last-attempted --> | <!-- senate-roster-date -->2026-12-16<!-- /senate-roster-date --> |
+| House | <!-- house-last-attempted -->2026-12-31<!-- /house-last-attempted --> | <!-- house-roster-date -->2026-12-29<!-- /house-roster-date --> |
+| Senate | <!-- senate-last-attempted -->2026-12-31<!-- /senate-last-attempted --> | <!-- senate-roster-date -->2026-12-16<!-- /senate-roster-date --> |
 
 ## Data sources
 
